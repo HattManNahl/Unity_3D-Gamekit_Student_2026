@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1146906683206314}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.76, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -82,6 +82,7 @@ MonoBehaviour:
   OnStartCommand: {fileID: 0}
   OnStopCommand: {fileID: 0}
   previewPosition: 0
+  interactablesAudio: {fileID: 11400000, guid: 9d5d7d7a5735943e28803f9c9d8396b1, type: 2}
   rigidbody: {fileID: 54882729709683910}
   start: {x: 0, y: 0, z: 0}
   end: {x: 0, y: -3.5, z: 0}

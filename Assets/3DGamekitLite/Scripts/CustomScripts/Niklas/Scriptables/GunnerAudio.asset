@@ -9,31 +9,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3cb5c14043a254c4db9ff1ae5e75d081, type: 3}
-  m_Name: InteractableAudio
-  m_EditorClassIdentifier: Assembly-CSharp::InteractableAudio
-  pickupHealthAudio:
-    Guid:
-      Data1: -2067981996
-      Data2: 1087877029
-      Data3: -1268075074
-      Data4: 1748556291
-    Path: event:/Interactables/Int_pickup_health2D
-  boxDestroyAudio:
+  m_Script: {fileID: 11500000, guid: 8f7868bd277ba4d6f82994c8d60c0520, type: 3}
+  m_Name: GunnerAudio
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAudio
+  footstepEvent:
     Guid:
       Data1: 0
       Data2: 0
       Data3: 0
       Data4: 0
     Path: 
-  switchAudio:
+  jumpEvent:
     Guid:
       Data1: 0
       Data2: 0
       Data3: 0
       Data4: 0
     Path: 
-  doorAudio:
+  landEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  meleeAttack:
     Guid:
       Data1: 0
       Data2: 0

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd325a09fd0124933b0e624f9978ddbd, type: 3}
+  m_Name: InteractablesAudio
+  m_EditorClassIdentifier: Assembly-CSharp::InteractablesAudio
+  pickupHealthEvent:
+    Guid:
+      Data1: -2067981996
+      Data2: 1087877029
+      Data3: -1268075074
+      Data4: 1748556291
+    Path: event:/Interactables/Int_pickup_health
+  boxDestroyEvent:
+    Guid:
+      Data1: 1581876907
+      Data2: 1237522347
+      Data3: 1811095475
+      Data4: -1782659019
+    Path: event:/Interactables/Int_box_destroy
+  doorEvent:
+    Guid:
+      Data1: 1766785772
+      Data2: 1219698330
+      Data3: 1725032369
+      Data4: -1748017442
+    Path: event:/Interactables/Int_door_open

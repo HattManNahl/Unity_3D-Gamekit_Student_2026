@@ -1,9 +1,13 @@
+using System;
 using UnityEngine;
+using FMOD.Studio;
+using FMODUnity;
 
 namespace Gamekit3D.GameCommands
 {
     public abstract class SimpleTransformer : GameCommandHandler
     {
+
         public enum LoopType
         {
             Once,
@@ -27,8 +31,41 @@ namespace Gamekit3D.GameCommands
         float direction = 1f;
 
         protected Platform m_Platform;
-        
 
+        private EventInstance eventInstance;
+        public InteractablesAudio interactablesAudio;
+        private PLAYBACK_STATE state;
+
+        private void Start()
+        {
+            
+        }
+
+        private void Update()
+        {
+            if (interactablesAudio == null) 
+                return;
+            
+            if (eventInstance.isValid())
+            {
+                eventInstance.getPlaybackState(out state);
+            }
+            else
+            {
+                state = PLAYBACK_STATE.STOPPED;
+            }
+            
+            if (Input.GetKeyDown(KeyCode.Alpha0) && state == PLAYBACK_STATE.STOPPED)
+            {
+                eventInstance = interactablesAudio.DoorOpen(eventInstance, gameObject);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha1) && state != PLAYBACK_STATE.STOPPED)
+            {
+                interactablesAudio.DoorClose(eventInstance);
+            }
+        }
+
+        
         protected override void Awake()
         {
             base.Awake();
@@ -40,6 +77,7 @@ namespace Gamekit3D.GameCommands
         {
             activate = true;
             if (OnStartCommand != null) OnStartCommand.Send();
+            eventInstance = interactablesAudio.DoorOpen(eventInstance, gameObject);
         }
 
         public void FixedUpdate()
@@ -86,6 +124,7 @@ namespace Gamekit3D.GameCommands
                 enabled = false;
                 if (OnStopCommand != null) OnStopCommand.Send();
                 direction *= -1;
+                interactablesAudio.DoorClose(eventInstance);
             }
         }
     }

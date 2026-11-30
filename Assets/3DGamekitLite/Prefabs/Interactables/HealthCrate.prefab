@@ -24844,8 +24844,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 11400000, guid: 58380e94de9c94e1dad2f00812d5ddee, type: 2}
-        m_TargetAssemblyTypeName: InteractableAudio, Assembly-CSharp
+      - m_Target: {fileID: 11400000, guid: 9d5d7d7a5735943e28803f9c9d8396b1, type: 2}
+        m_TargetAssemblyTypeName: InteractablesAudio, Assembly-CSharp
         m_MethodName: PickupHealthPlay
         m_Mode: 1
         m_Arguments:
