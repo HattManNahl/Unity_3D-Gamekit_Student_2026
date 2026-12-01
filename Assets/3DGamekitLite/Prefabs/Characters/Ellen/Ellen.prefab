@@ -5875,7 +5875,7 @@ Transform:
   m_GameObject: {fileID: 1137306918061848}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.551}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6674,8 +6674,8 @@ MonoBehaviour:
   - {fileID: 114324844485793392}
   - {fileID: 114764446501421412}
   - {fileID: 114947613401632800}
-  hitAudio: {fileID: 0}
-  attackAudio: {fileID: 0}
+  hitAudio: {fileID: 1670264604375016}
+  attackAudio: {fileID: 1137306918061848}
 --- !u!114 &114642486581907182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15633,6 +15633,7 @@ MonoBehaviour:
   meleeWeapon: {fileID: 114298887321203036}
   footstepSource: {fileID: 1063099897946804}
   voiceSource: {fileID: 1967731790908038}
+  ellenAudio: {fileID: 0}
 --- !u!114 &114166992771378430
 MonoBehaviour:
   m_ObjectHideFlags: 0
