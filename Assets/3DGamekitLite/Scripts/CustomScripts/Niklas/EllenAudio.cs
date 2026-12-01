@@ -24,7 +24,7 @@ public class EllenAudio : MonoBehaviour
     public void MeleeAudioPlay(int comboValue, GameObject meleeObj)
     {
         //Initializes the meleeInstance with reference to the MeleeAttack EventReference that is held by ellenAudioData
-        meleeInstance = RuntimeManager.CreateInstance(ellenAudioData.meleeAttack);
+        meleeInstance = RuntimeManager.CreateInstance(ellenAudioData.meleeAttackEvent);
         
         //Attaches the newly created EventInstance to a unique GameObject that is received to the Method 
         RuntimeManager.AttachInstanceToGameObject(meleeInstance, meleeObj);
@@ -42,6 +42,39 @@ public class EllenAudio : MonoBehaviour
         //Debug.Log("Combo is: " + comboValue);
     }
 
+    public void FootstepAudioPlay(string tag, GameObject footObj)
+    {
+        EventInstance eventInstance = RuntimeManager.CreateInstance(ellenAudioData.footstepEvent);
+        RuntimeManager.AttachInstanceToGameObject(eventInstance, footObj);
+        //eventInstance.setParameterByNameWithLabel("SurfaceType", tag);
+        switch (tag)
+        {
+            case "Grass":
+                eventInstance.setParameterByNameWithLabel("SurfaceType", "Grass");
+                break;
+            case "Dirt":
+                eventInstance.setParameterByNameWithLabel("SurfaceType", "Dirt");
+                break;
+            default:
+                eventInstance.setParameterByNameWithLabel("SurfaceType", "Grass");
+                break;
+        }
+        eventInstance.start();
+        eventInstance.release();
+        eventInstance.clearHandle();
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     public void PlaySoundAtPosition(EventReference eventReference, GameObject obj)
     {
         RuntimeManager.PlayOneShotAttached(eventReference, obj);

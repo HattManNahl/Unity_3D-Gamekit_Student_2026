@@ -11,7 +11,7 @@ public class CharacterAudio : ScriptableObject
     public EventReference landEvent;
 
     [Header("Attack sounds")] 
-    public EventReference meleeAttack;
+    public EventReference meleeAttackEvent;
 
     [Header("DamageSound")] 
     public EventReference damageEvent;

@@ -33,7 +33,7 @@ MonoBehaviour:
       Data3: -1980703298
       Data4: -1603740290
     Path: event:/SFX/Player/Ply_Land
-  meleeAttack:
+  meleeAttackEvent:
     Guid:
       Data1: -183731006
       Data2: 1164209745
