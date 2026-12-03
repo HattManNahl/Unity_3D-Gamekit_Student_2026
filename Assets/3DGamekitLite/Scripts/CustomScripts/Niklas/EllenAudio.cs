@@ -4,9 +4,9 @@ using FMODUnity;
 
 public class EllenAudio : MonoBehaviour
 {
+    public CharacterAudioData ellenAudioData;
 
-    public CharacterAudio ellenAudioData;
-    
+    //Declaring a EventInstance that will be used for updating parameters for the melee event
     private EventInstance meleeInstance;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -21,71 +21,58 @@ public class EllenAudio : MonoBehaviour
         
     }
 
-    public void MeleeAudioPlay(int comboValue, GameObject meleeObj)
+    public void MeleeAttackPlay(int comboValue, GameObject meleeObj)
     {
-        //Initializes the meleeInstance with reference to the MeleeAttack EventReference that is held by ellenAudioData
-        meleeInstance = RuntimeManager.CreateInstance(ellenAudioData.meleeAttackEvent);
+        //Creates and initializes the EventInstance with reference to the melee EventReference stored in EllenAudioData
+        meleeInstance = RuntimeManager.CreateInstance(ellenAudioData.meleeEvent);
         
-        //Attaches the newly created EventInstance to a unique GameObject that is received to the Method 
+        //Attaches the EventInstance meleeInstance to the GameObject that the Method receives
         RuntimeManager.AttachInstanceToGameObject(meleeInstance, meleeObj);
-        
-        //Sets the FMOD Parameter by reference to its name, and sets it with the unique value from each animation clip
+
+        //Set the FMOD parameter by its specific name, and the specific comboValue that is being fed to the method
         meleeInstance.setParameterByName("ComboValue", comboValue);
 
-        //Starts/Plays the EventInstance
+        //Starts/Plays the FMOD event
         meleeInstance.start();
 
-        //Releases all the resources connected to this EventInstance
+        //Releases the meleeInstance from memory
         meleeInstance.release();
-        meleeInstance.clearHandle();
+
+        //Debug.Log("Play Melee Combo: " + comboValue);
+    }
+
+    public void FootstepAudioPlay(GameObject footObj)
+    {
         
-        //Debug.Log("Combo is: " + comboValue);
-    }
-
-    public void FootstepAudioPlay(string tag, GameObject footObj)
-    {
-        EventInstance eventInstance = RuntimeManager.CreateInstance(ellenAudioData.footstepEvent);
-        RuntimeManager.AttachInstanceToGameObject(eventInstance, footObj);
-        //eventInstance.setParameterByNameWithLabel("SurfaceType", tag);
-        switch (tag)
+        RaycastHit hit;
+        if (Physics.Raycast(footObj.transform.position, Vector3.down, out hit, 1f))
         {
-            case "Grass":
-                eventInstance.setParameterByNameWithLabel("SurfaceType", "Grass");
-                break;
-            case "Dirt":
-                eventInstance.setParameterByNameWithLabel("SurfaceType", "Dirt");
-                break;
-            default:
-                eventInstance.setParameterByNameWithLabel("SurfaceType", "Grass");
-                break;
+            Debug.Log("Footstep on: " + hit.collider.tag);
+            Debug.DrawRay(footObj.transform.position, Vector3.down*1, Color.green, 1f);
+
+            EventInstance eventInstance = RuntimeManager.CreateInstance(ellenAudioData.footstepEvent);
+            RuntimeManager.AttachInstanceToGameObject(eventInstance, footObj);
+            /*switch (hit.collider.tag)
+            {
+                case "Grass":
+                    eventInstance.setParameterByName("SurfaceType", 0f);
+                    break;
+                case "Dirt":
+                    eventInstance.setParameterByName("SurfaceType", 1f);
+                    break;
+                default:
+                    eventInstance.setParameterByName("SurfaceType", 0f);
+                    break;
+            }
+            */
+            eventInstance.setParameterByNameWithLabel("SurfaceType", hit.collider.tag);
+            eventInstance.start();
+            eventInstance.release();
         }
-        eventInstance.start();
-        eventInstance.release();
-        eventInstance.clearHandle();
-    }
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    public void PlaySoundAtPosition(EventReference eventReference, GameObject obj)
-    {
-        RuntimeManager.PlayOneShotAttached(eventReference, obj);
-    }
-
-    public void PlaySoundWithParameters(EventReference eventReference, string parameterName, float parameterValue, GameObject obj)
-    {
-        EventInstance eventInstance = RuntimeManager.CreateInstance(eventReference);
-        RuntimeManager.AttachInstanceToGameObject(eventInstance, obj);
-        eventInstance.setParameterByName(parameterName, parameterValue);
-        eventInstance.start();
-        eventInstance.release();
+        else
+        {
+            Debug.Log("No hit...");
+            Debug.DrawRay(footObj.transform.position, Vector3.down*1, Color.red, 5f);
+        }
     }
 }

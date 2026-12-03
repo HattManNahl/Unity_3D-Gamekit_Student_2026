@@ -133,8 +133,6 @@ namespace Gamekit3D
             m_Input = GetComponent<PlayerInput>();
             m_Animator = GetComponent<Animator>();
             m_CharCtrl = GetComponent<CharacterController>();
-            
-            //Initializes the ellenAudio variable with the script that is attached to the same GameObject
             ellenAudio = GetComponent<EllenAudio>();
 
             meleeWeapon.SetOwner(gameObject);
@@ -419,12 +417,12 @@ namespace Gamekit3D
 
             if (m_IsGrounded && !m_PreviouslyGrounded)
             {
-                ellenAudio.PlaySoundAtPosition(ellenAudio.ellenAudioData.landEvent, footstepSource);
+                
             }
 
             if (!m_IsGrounded && m_PreviouslyGrounded && m_VerticalSpeed > 0f)
             {
-                ellenAudio.PlaySoundAtPosition(ellenAudio.ellenAudioData.jumpEvent, footstepSource);
+
             }
 
             if (m_CurrentStateInfo.shortNameHash == m_HashHurt && m_PreviousCurrentStateInfo.shortNameHash != m_HashHurt)
@@ -529,7 +527,7 @@ namespace Gamekit3D
         {
             meleeWeapon.BeginAttack(throwing != 0);
             m_InAttack = true;
-            ellenAudio.MeleeAudioPlay(throwing, meleeWeapon.attackAudio);
+            ellenAudio.MeleeAttackPlay(throwing, meleeWeapon.attackAudio);
         }
 
         // This is called by an animation event when Ellen finishes swinging her staff.
@@ -539,18 +537,9 @@ namespace Gamekit3D
             m_InAttack = false;
         }
 
-        public void FootstepAudioPlay()
+        public void FootstepPlay()
         {
-            RaycastHit hit;
-            if (Physics.Raycast(footstepSource.transform.position, Vector3.down, out hit, 1f))
-            {
-                ellenAudio.FootstepAudioPlay(hit.collider.tag, footstepSource);
-                //Debug.Log("Footstep play on: " + hit.collider.tag);
-            }
-            else
-            {
-                Debug.Log("Nothing was hit");
-            }
+            ellenAudio.FootstepAudioPlay(footstepSource);
         }
         
         // This is called by Checkpoints to make sure Ellen respawns correctly.
@@ -658,7 +647,6 @@ namespace Gamekit3D
             CameraShake.Shake(CameraShake.k_PlayerHitShakeAmount, CameraShake.k_PlayerHitShakeTime);
 
             // Play an audio clip of being hurt.
-            ellenAudio.PlaySoundWithParameters(ellenAudio.ellenAudioData.damageEvent, "DamageType", 0f, gameObject);
         }
 
         // Called by OnReceiveMessage and by DeathVolumes in the scene.
@@ -669,7 +657,6 @@ namespace Gamekit3D
             m_VerticalSpeed = 0f;
             m_Respawning = true;
             m_Damageable.isInvulnerable = true;
-            ellenAudio.PlaySoundWithParameters(ellenAudio.ellenAudioData.damageEvent, "DamageType", 1f, gameObject);
         }
     }
 }

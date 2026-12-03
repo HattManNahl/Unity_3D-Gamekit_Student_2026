@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f7868bd277ba4d6f82994c8d60c0520, type: 3}
-  m_Name: ChomperAudio
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterAudio
+  m_Script: {fileID: 11500000, guid: 3be74c2ce36b49c49959f0d5af99506d, type: 3}
+  m_Name: GrenadierAudioData
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAudioData
   footstepEvent:
     Guid:
       Data1: 0
@@ -33,7 +33,21 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
-  meleeAttack:
+  meleeEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  rangedEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  damageEvent:
     Guid:
       Data1: 0
       Data2: 0

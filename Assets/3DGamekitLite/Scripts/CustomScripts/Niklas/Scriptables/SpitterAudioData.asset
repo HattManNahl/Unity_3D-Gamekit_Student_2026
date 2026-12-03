@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f7868bd277ba4d6f82994c8d60c0520, type: 3}
-  m_Name: GunnerAudio
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterAudio
+  m_Script: {fileID: 11500000, guid: 3be74c2ce36b49c49959f0d5af99506d, type: 3}
+  m_Name: SpitterAudioData
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAudioData
   footstepEvent:
     Guid:
       Data1: 0
@@ -33,10 +33,24 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
-  meleeAttack:
+  meleeEvent:
     Guid:
       Data1: 0
       Data2: 0
       Data3: 0
       Data4: 0
     Path: 
+  rangedEvent:
+    Guid:
+      Data1: -183731006
+      Data2: 1164209745
+      Data3: -873474131
+      Data4: -217379752
+    Path: event:/SFX/Player/Ply_Melee_Attack
+  damageEvent:
+    Guid:
+      Data1: 1435495085
+      Data2: 1165169400
+      Data3: -934885744
+      Data4: 1556848250
+    Path: event:/SFX/Player/Ply_Damage_Manager
