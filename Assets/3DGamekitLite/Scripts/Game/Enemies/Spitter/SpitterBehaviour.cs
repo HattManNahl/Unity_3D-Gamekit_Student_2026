@@ -32,6 +32,7 @@ namespace Gamekit3D
         public GameObject frontStepSource;
         public GameObject backStepSource;
         public GameObject hitSource;
+        public CharacterAudioData spitterAudio;
 
         public EnemyController controller { get { return m_Controller; } }
         public PlayerController target { get { return m_Target; } }

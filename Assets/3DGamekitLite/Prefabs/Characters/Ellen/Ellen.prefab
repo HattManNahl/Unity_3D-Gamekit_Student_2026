@@ -463,7 +463,7 @@ Transform:
   m_GameObject: {fileID: 1063099897946804}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.088, z: 0}
+  m_LocalPosition: {x: 0, y: 0.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5875,7 +5875,7 @@ Transform:
   m_GameObject: {fileID: 1137306918061848}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.551}
+  m_LocalPosition: {x: 0, y: 0, z: 0.547}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15411,7 +15411,7 @@ GameObject:
   - component: {fileID: 114166992771378430}
   - component: {fileID: 5510395900186259754}
   - component: {fileID: 3123433123474666989}
-  - component: {fileID: 1259644809542197574}
+  - component: {fileID: 5976044410009306402}
   m_Layer: 9
   m_Name: Ellen
   m_TagString: Player
@@ -15696,7 +15696,7 @@ MonoBehaviour:
   dataSettings:
     dataTag: PlayerHealth
     persistenceType: 3
---- !u!114 &1259644809542197574
+--- !u!114 &5976044410009306402
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -15708,7 +15708,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0030d0eb22034e1cb35f79ee3a04722, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EllenAudio
-  ellenAudioData: {fileID: 11400000, guid: fb8dd89574a8e461abc3ee26343a0036, type: 2}
+  ellenAudioData: {fileID: 11400000, guid: 5b8b4d7e6eb78f843a26e6da6ca4c551, type: 2}
 --- !u!1 &1991646998098166
 GameObject:
   m_ObjectHideFlags: 0

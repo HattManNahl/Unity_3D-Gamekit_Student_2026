@@ -2061,6 +2061,7 @@ MonoBehaviour:
   frontStepSource: {fileID: 1464353425581764}
   backStepSource: {fileID: 1532135836453988}
   hitSource: {fileID: 1890070172687782}
+  spitterAudio: {fileID: 11400000, guid: 8ad912af21100a24f928bf0222b2743d, type: 2}
 --- !u!114 &114437624635966428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2109,6 +2110,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0149b5ab8f608c943b260125ac76d875, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthPointsMax: 0
   maxHitPoints: 5
   invulnerabiltyTime: 0
   hitAngle: 360
