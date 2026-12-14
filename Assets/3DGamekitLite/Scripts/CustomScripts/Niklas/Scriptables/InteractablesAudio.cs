@@ -7,6 +7,7 @@ public class InteractablesAudio : ScriptableObject
 {
     //Declare EventReferences that points to specific FMOD events by reference to a string path
     [SerializeField] private EventReference pickupHealthEvent, boxDestroyEvent;
+    
     public EventReference doorEvent;
 
     //Method that plays a 2D FMOD event
